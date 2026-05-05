@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ritual-void: #050508;
+  --ritual-glow: rgba(167, 139, 250, 0.08);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply relative min-h-screen bg-[#05050a] text-ritual-bone antialiased;
+}
+
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    @apply transition-[border-color,box-shadow] duration-300;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply border-cyan-400/35 outline-none ring-1 ring-cyan-400/25;
+  }
+}
+
+::selection {
+  @apply bg-violet-500/35 text-white;
+}
+
+@layer components {
+  /* Shared glass surface + neon hover — use with cards / panels */
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.07] bg-[#090914]/55 backdrop-blur-xl;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(124, 58, 237, 0.06),
+      0 12px 40px -18px rgba(0, 0, 0, 0.55);
+  }
+
+  .glass-panel-hover {
+    @apply transition-[border-color,box-shadow,transform] duration-300 ease-out;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: rgba(196, 181, 253, 0.22);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      0 0 0 1px rgba(167, 139, 250, 0.18),
+      0 0 32px rgba(124, 58, 237, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .glass-panel-hover:active {
+    transform: translateY(0);
+  }
+
+  /* Sidebar: 3-layer “ghost” logo + rotateY (see SidebarRitualLogo) */
+  .ritual-logo-scene {
+    perspective: 1000px;
+    perspective-origin: 50% 45%;
+    width: 100%;
+    min-height: 10rem;
+    display: grid;
+    place-items: center;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  /* Splash: no extra vertical chrome — logo only */
+  .ritual-logo-scene--preloader {
+    min-height: unset;
+    width: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .ritual-logo-spin {
+    width: 140px;
+    height: 140px;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    animation: ritual-logo-spin-y 5.5s linear infinite;
+    will-change: transform;
+  }
+
+  /* Splash only — faster Y spin; sidebar keeps default 5.5s */
+  .ritual-logo-spin--preloader {
+    animation: ritual-logo-spin-y 3.2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ritual-logo-spin {
+      animation: none;
+    }
+  }
+
+  .ritual-logo-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .ritual-logo-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 28px rgba(100, 70, 180, 0.35));
+  }
+
+  .ritual-logo-stack img:nth-child(1) {
+    opacity: 0.22;
+    transform: translateZ(-28px) scale(0.92);
+  }
+
+  .ritual-logo-stack img:nth-child(2) {
+    opacity: 0.4;
+    transform: translateZ(-14px) scale(0.96);
+  }
+
+  .ritual-logo-stack img:nth-child(3) {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+
+  /*
+   * App-wide scrollbars (any overflow scroll/auto): Firefox + WebKit.
+   * Each scroll container picks this up via universal selector.
+   */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.55) rgba(255, 255, 255, 0.04);
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    margin: 4px 0;
+    background: rgba(255, 255, 255, 0.035);
+    border-radius: 100px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 100px;
+    background: linear-gradient(180deg, rgba(196, 181, 253, 0.55) 0%, rgba(124, 58, 237, 0.45) 55%, rgba(99, 102, 241, 0.35) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(221, 214, 254, 0.65) 0%, rgba(139, 92, 246, 0.55) 50%, rgba(99, 102, 241, 0.45) 100%);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 24px rgba(167, 139, 250, 0.35);
+  }
+
+  .landing-vignette {
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes ritual-logo-spin-y {
+  to {
+    transform: rotateY(360deg);
+  }
+}

@@ -1,0 +1,36 @@
+# Dependencies & build output
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+
+# Hardhat / Solidity tooling
+cache
+artifacts
+typechain-types
+coverage
+coverage.json
+
+# Environment & secrets (never commit — Vercel / local only)
+# Covers .env, .env.local, .env.development, .env.production, etc.; keeps the template public.
+.env
+.env.*
+!.env.example
+
+# Vercel CLI link + local deploy metadata
+.vercel
+
+# ESLint cache (local speed; not for the repo)
+.eslintcache
+
+# Logs & OS junk
+*.log
+.pnpm-debug.log
+.DS_Store
+Thumbs.db
+
+# Keys / certs if ever dropped in the tree by mistake
+*.pem
+*.p12
+*.pfx
