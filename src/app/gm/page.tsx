@@ -13,6 +13,7 @@ import { useToast } from "@/context/toast-context";
 import { useRitualGas } from "@/hooks/use-ritual-gas";
 import { useGmGnNetworkTotals } from "@/hooks/use-gm-gn-network-totals";
 import { useContractGasEstimate } from "@/hooks/use-contract-gas-estimate";
+import { formatDistanceToNow } from "@/lib/time";
 import { GasEstimateCard } from "@/components/tx/GasEstimateCard";
 import { TxSuccessNote } from "@/components/tx/TxSuccessNote";
 import { PageShell } from "@/components/shell/PageShell";
@@ -48,7 +49,7 @@ export default function GmPage() {
     query: { enabled: Boolean(gmAddr && address) },
   });
 
-  const { gmTotal, gnTotal, loading: netLoading, refetch: refetchNetTotals } = useGmGnNetworkTotals();
+  const { gmTotal, gnTotal, lastUpdatedMs, loading: netLoading, refetch: refetchNetTotals } = useGmGnNetworkTotals();
 
   const { writeContractAsync, isPending } = useWriteContract();
   const [confirming, setConfirming] = useState(false);
@@ -150,6 +151,9 @@ export default function GmPage() {
             <p className="mt-1 font-mono text-[10px] text-slate-600">Everyone on-chain</p>
           </div>
         </div>
+        <p className="mt-2 font-mono text-[10px] text-slate-600">
+          Last updated: {lastUpdatedMs ? formatDistanceToNow(lastUpdatedMs) : "—"}
+        </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Button className="flex-1" disabled={!canAct || busy} onClick={() => void send("gm")}>

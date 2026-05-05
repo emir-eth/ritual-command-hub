@@ -15,6 +15,7 @@ import { useActivityFeed } from "@/hooks/use-activity-feed";
 import { useGmGnNetworkTotals } from "@/hooks/use-gm-gn-network-totals";
 import { CONTRACTS, hasAIActionLog, hasGuestbook, hasGm, hasWen } from "@/lib/contracts";
 import { ritualAIActionLogAbi, ritualGuestbookAbi, ritualWenAbi } from "@/lib/abis";
+import { formatDistanceToNow } from "@/lib/time";
 import { PageShell } from "@/components/shell/PageShell";
 import { Button, Card } from "@/components/ui";
 
@@ -96,7 +97,8 @@ function BreakdownBar({ label, count, max }: { label: string; count: number; max
 
 export default function AnalyticsPage() {
   const { chainRows, loading, error, refetch, hasAnyContract } = useActivityFeed();
-  const { gmTotal, gnTotal, loading: gmGnLoading, error: gmGnError, refetch: refetchGmGn } = useGmGnNetworkTotals();
+  const { gmTotal, gnTotal, lastUpdatedMs, loading: gmGnLoading, error: gmGnError, refetch: refetchGmGn } =
+    useGmGnNetworkTotals();
 
   const wenAddr = CONTRACTS.ritualWen;
   const { data: totalWen, isLoading: twLoading, refetch: refetchTw } = useReadContract({
@@ -187,6 +189,11 @@ export default function AnalyticsPage() {
       {gmGnError && (
         <p className="mt-2 text-[12px] text-amber-200/90" title={gmGnError}>
           GM/GN network totals: {gmGnError}
+        </p>
+      )}
+      {!gmGnError && hasGm() && (
+        <p className="mt-2 font-mono text-[10px] text-slate-600">
+          GM/GN last updated: {lastUpdatedMs ? formatDistanceToNow(lastUpdatedMs) : gmGnLoading ? "updating…" : "—"}
         </p>
       )}
 

@@ -16,6 +16,7 @@ export function useGmGnNetworkTotals() {
   const gmAddr = CONTRACTS.ritualGM;
   const [gmTotal, setGmTotal] = useState<number | null>(null);
   const [gnTotal, setGnTotal] = useState<number | null>(null);
+  const [lastUpdatedMs, setLastUpdatedMs] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const requestSeq = useRef(0);
@@ -62,10 +63,12 @@ export function useGmGnNetworkTotals() {
       if (!mounted.current || req !== requestSeq.current) return;
       setGmTotal(gmLogs.length);
       setGnTotal(gnLogs.length);
+      setLastUpdatedMs(Date.now());
     } catch (e) {
       if (!mounted.current || req !== requestSeq.current) return;
       setGmTotal(null);
       setGnTotal(null);
+      setLastUpdatedMs(null);
       setError(e instanceof Error ? e.message : "Could not load GM/GN network totals");
     } finally {
       if (!mounted.current || req !== requestSeq.current) return;
@@ -77,5 +80,5 @@ export function useGmGnNetworkTotals() {
     void fetchTotals();
   }, [fetchTotals]);
 
-  return { gmTotal, gnTotal, loading, error, refetch: fetchTotals };
+  return { gmTotal, gnTotal, lastUpdatedMs, loading, error, refetch: fetchTotals };
 }

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useGmGnNetworkTotals } from "@/hooks/use-gm-gn-network-totals";
 import { hasGm } from "@/lib/contracts";
+import { formatDistanceToNow } from "@/lib/time";
 import { Card } from "@/components/ui";
 
 /** Network GM/GN totals (same source as Analytics + GM page). */
 export function GmStatsCard() {
-  const { gmTotal, gnTotal, loading, error } = useGmGnNetworkTotals();
+  const { gmTotal, gnTotal, lastUpdatedMs, loading, error } = useGmGnNetworkTotals();
 
   return (
     <Card className="!p-4">
@@ -33,6 +34,9 @@ export function GmStatsCard() {
           </p>
         </div>
       </div>
+      <p className="mt-2 font-mono text-[10px] text-slate-600">
+        Last updated: {lastUpdatedMs ? formatDistanceToNow(lastUpdatedMs) : "—"}
+      </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href="/gm"
