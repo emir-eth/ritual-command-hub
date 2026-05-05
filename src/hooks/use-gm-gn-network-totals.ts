@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePublicClient } from "wagmi";
 import { CONTRACTS, getRitualGMLogsScanFromBlock } from "@/lib/contracts";
 import { HUB_GETLOGS_CHUNK_BLOCKS, ritualTestnet } from "@/lib/chain";
@@ -18,9 +18,20 @@ export function useGmGnNetworkTotals() {
   const [gnTotal, setGnTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const requestSeq = useRef(0);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const fetchTotals = useCallback(async () => {
+    const req = ++requestSeq.current;
     if (!publicClient || !gmAddr) {
+      if (!mounted.current || req !== requestSeq.current) return;
       setGmTotal(null);
       setGnTotal(null);
       setError(null);
@@ -48,13 +59,16 @@ export function useGmGnNetworkTotals() {
           maxBlockSpan: chunk,
         }),
       ]);
+      if (!mounted.current || req !== requestSeq.current) return;
       setGmTotal(gmLogs.length);
       setGnTotal(gnLogs.length);
     } catch (e) {
+      if (!mounted.current || req !== requestSeq.current) return;
       setGmTotal(null);
       setGnTotal(null);
       setError(e instanceof Error ? e.message : "Could not load GM/GN network totals");
     } finally {
+      if (!mounted.current || req !== requestSeq.current) return;
       setLoading(false);
     }
   }, [publicClient, gmAddr]);
